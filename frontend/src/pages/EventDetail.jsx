@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, CalendarPlus, Clock, ExternalLink, MapPin, Share2, Video } from 'lucide-react';
 import { fetchEvent } from '../api/client';
-import { dateParts, googleCalendarUrl, KIND_STYLE } from '../data/events';
+import { dateParts, eventImage, googleCalendarUrl, KIND_STYLE } from '../data/events';
 import { SITE } from '../config/site';
 
 const btnPrimary =
@@ -47,6 +47,8 @@ export default function EventDetail() {
   }
 
   const d = dateParts(event.starts_at);
+  const isLaunch = event.kind === 'launch';
+  const poster = eventImage(event);
   const shareText = `${event.title} - ${d.full}. ${SITE.url}/events/${event.slug}`;
 
   return (
@@ -56,8 +58,12 @@ export default function EventDetail() {
           <ArrowLeft size={16} aria-hidden="true" className="rtl:rotate-180" /> All events
         </Link>
 
-        {event.image && (
-          <img src={event.image} alt="" className="mt-6 aspect-[16/9] w-full rounded-3xl object-cover shadow-lg" />
+        {poster && (
+          <img
+            src={poster}
+            alt={`Poster for ${event.title}`}
+            className="mx-auto mt-6 max-h-[80vh] w-auto max-w-full rounded-3xl object-contain shadow-lg"
+          />
         )}
 
         <div className="mt-8 flex items-center gap-3">
@@ -76,7 +82,7 @@ export default function EventDetail() {
             <div>
               <dt className="sr-only">When</dt>
               <dd className="font-medium text-ink">{d.full}</dd>
-              <dd className="text-ink/60">{d.time}</dd>
+              {!isLaunch && <dd className="text-ink/60">{d.time}</dd>}
             </div>
           </div>
           {event.location && (
@@ -102,6 +108,35 @@ export default function EventDetail() {
             </div>
           )}
         </dl>
+
+        {isLaunch && !event.is_past && (
+          <section aria-labelledby="watch-live" className="mt-6 rounded-3xl border border-ink/10 bg-white p-6">
+            <h2 id="watch-live" className="font-display text-xl font-semibold text-ink">
+              Watch live on our social platforms
+            </h2>
+            <p className="mt-2 text-ink/70">
+              When we go on air, the stream will be pinned at the top of each of our channels.
+              Invitations are being sent to guests, and the Nairobi venue will be announced here soon.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              {[
+                ['Facebook', SITE.social.facebook],
+                ['Instagram', SITE.social.instagram],
+                ['TikTok', SITE.social.tiktok],
+              ].map(([label, href]) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={btnGhost}
+                >
+                  {label} <ExternalLink size={16} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
 
         {event.description && (
           <div className="mt-8 whitespace-pre-line text-lg leading-relaxed text-ink/80">{event.description}</div>

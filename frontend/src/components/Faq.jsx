@@ -5,11 +5,11 @@ import SectionHeading from './SectionHeading';
 // Plain <details> elements: keyboard and screen-reader friendly with no extra code.
 const QUESTIONS = [
   { q: 'When can I download the app?', a: 'YasTalk is opening in early access. Join the waitlist and we will email you the moment it is ready.' },
-  { q: 'Which languages does YasTalk support?', a: 'English, French, Lingala, Swahili and Arabic from day one, with more to come.' },
-  { q: 'Does it work without internet?', a: 'YasTalk is built to work offline, so you can keep translating where the signal is weak.' },
-  { q: 'How do I pay for a plan?', a: 'Right here on the website with M-Pesa. Choose a plan, create your account, enter your M-Pesa number and approve the prompt on your phone. We email you a receipt, and the plan is tied to your account.' },
+  { q: 'Which languages does YasTalk support?', a: 'English, Amharic, Arabic, French, Hausa, Lingala, Portuguese, Spanish, Swahili and Yoruba from day one. Mandarin, Hindi, Russian, German, Italian, Luganda, Kinyarwanda, Kirundi, Oromo and Somali are next.' },
+  { q: 'Does it need an internet connection?', a: 'Yes. YasTalk translates live, so the app needs an internet connection. The website is always free to browse.' },
+  { q: 'How do I pay for a plan?', a: 'Subscriptions are bought only inside the app. Download YasTalk, create an account, then choose and pay for your plan there. This website simply shows the plans; no payment happens here.' },
   { q: 'Do you keep my payment details?', a: 'No. We never see your M-Pesa PIN. We keep only the amount, the date and the M-Pesa receipt code.' },
-  { q: 'Can I support YasTalk without subscribing?', a: 'Yes. The Donate page takes gifts of any size by M-Pesa, card or crypto.' },
+  { q: 'Can I support YasTalk without subscribing?', a: 'Yes. Support YasTalk by bank payment — give any amount you can. Write to Info@yastalk.com and we will share the account details with you directly.' },
 ];
 
 export default function Faq() {

@@ -3,7 +3,7 @@ import { donateMpesa, fetchDonationStatus, parseApiError } from '../../api/clien
 import PhonePrompt from '../payments/PhonePrompt';
 import DonationThanks from './DonationThanks';
 import { formatKsh } from '../../data/plans';
-import { AmountPicker, DonorFields, primaryBtn, inputClass } from './shared';
+import { AmountPicker, DonorFields, amountProblem, primaryBtn, inputClass } from './shared';
 
 const WAIT_SECONDS = 90;
 const POLL_MS = 3000;
@@ -103,8 +103,9 @@ export default function MpesaPanel({ config, amount, setAmount, donor, setDonor 
     setAmountError('');
     setPhoneError('');
     const n = Number(amount);
-    if (!n || n < config.min_amount || n > config.max_amount) {
-      setAmountError(`Enter an amount between ${formatKsh(config.min_amount)} and ${formatKsh(config.max_amount)}.`);
+    const badAmount = amountProblem(n, config);
+    if (badAmount) {
+      setAmountError(badAmount);
       return;
     }
     const normalized = normalizePhone(phone);

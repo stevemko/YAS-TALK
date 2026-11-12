@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom';
 
 import { LanguageProvider } from './context/LanguageContext';
 import { AuthProvider } from './context/AuthContext';
@@ -18,6 +18,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 
 import HomePage from './pages/HomePage';
 import AppShowcase from './pages/AppShowcase';
+import RoadmapPage from './pages/RoadmapPage';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import ForgotPassword from './pages/ForgotPassword';
@@ -25,7 +26,6 @@ import ResetPassword from './pages/ResetPassword';
 import VerifyEmail from './pages/VerifyEmail';
 import Account from './pages/Account';
 import Pricing from './pages/Pricing';
-import Checkout from './pages/Checkout';
 import Donate from './pages/Donate';
 import DonateThanks from './pages/DonateThanks';
 import Events from './pages/Events';
@@ -96,16 +96,7 @@ function SiteContent() {
         <Routes>
           <Route path="/" element={<HomePage data={data} />} />
 
-          {/* Only logged-in visitors can open /app. Guests are sent to log in,
-              then returned here. Remove ProtectedRoute to make it public. */}
-          <Route
-            path="/app"
-            element={
-              <ProtectedRoute reason="Log in or create an account to open the app.">
-                <AppShowcase />
-              </ProtectedRoute>
-            }
-          />
+          <Route path="/app" element={<AppShowcase />} />
 
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
@@ -114,20 +105,16 @@ function SiteContent() {
           <Route path="/verify-email" element={<VerifyEmail />} />
 
           <Route path="/pricing" element={<Pricing />} />
+          <Route path="/languages" element={<RoadmapPage />} />
           <Route path="/donate" element={<Donate />} />
           <Route path="/donate/thanks" element={<DonateThanks />} />
           <Route path="/events" element={<Events />} />
           <Route path="/events/:slug" element={<EventDetail />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
-          <Route
-            path="/checkout/:plan"
-            element={
-              <ProtectedRoute reason="Log in or create an account to subscribe.">
-                <Checkout />
-              </ProtectedRoute>
-            }
-          />
+
+          <Route path="/contact" element={<Navigate to="/#contact" replace />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
 
           <Route
             path="/account"

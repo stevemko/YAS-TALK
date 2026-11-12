@@ -17,12 +17,6 @@ export default function AppShowcase() {
 
   const steps = [p.how1, p.how2, p.how3];
 
-  const stats = [
-    { value: '5', label: p.statLangs },
-    { value: '4', label: p.statModes },
-    { value: '✓', label: p.statOffline },
-  ];
-
   return (
     <div>
       {/* Hero: hero phone + copy */}
@@ -96,19 +90,11 @@ export default function AppShowcase() {
         </div>
       </section>
 
-      {/* Stats + languages strip */}
+      {/* Languages strip */}
       <section className="bg-teal px-5 py-16 text-paper sm:px-8">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-center font-display text-2xl font-semibold sm:text-3xl">{p.statsTitle}</h2>
-          <div className="mt-10 grid gap-8 sm:grid-cols-3">
-            {stats.map((s, i) => (
-              <div key={i} className="text-center">
-                <p className="font-display text-4xl font-semibold text-gold">{s.value}</p>
-                <p className="mt-1 text-sm text-paper/80">{s.label}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             {languages.map((l) => (
               <span
                 key={l.code}

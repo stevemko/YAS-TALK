@@ -8,6 +8,18 @@ export const primaryBtn =
 export const secondaryBtn =
   'inline-flex w-full items-center justify-center gap-2 rounded-full border border-ink/30 px-6 py-3 text-base font-semibold text-ink transition-colors hover:bg-ink/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink';
 
+// Same rule the API applies: at least min_amount, no ceiling unless one is configured.
+export function amountProblem(amount, { min_amount, max_amount }) {
+  const n = Number(amount);
+  if (!Number.isInteger(n) || n < min_amount) {
+    return `Enter an amount of at least KSh ${min_amount.toLocaleString('en-KE')}.`;
+  }
+  if (max_amount != null && n > max_amount) {
+    return `The most you can give in one gift is KSh ${max_amount.toLocaleString('en-KE')}.`;
+  }
+  return '';
+}
+
 // Copy text to the clipboard, with a visible "Copied" confirmation.
 export function CopyButton({ value, label = 'Copy', className = '' }) {
   const [done, setDone] = useState(false);
@@ -37,13 +49,16 @@ export function CopyButton({ value, label = 'Copy', className = '' }) {
   );
 }
 
-// "Choose an amount": quick buttons plus your own number.
+// "Choose an amount": quick buttons plus your own number. There is no upper limit.
 export function AmountPicker({ presets, value, onChange, min, max, error }) {
   const isPreset = presets.includes(Number(value));
+  const rangeHint = max
+    ? `Or type your own amount (${min.toLocaleString('en-KE')} to ${max.toLocaleString('en-KE')})`
+    : `Or type your own amount (at least ${min.toLocaleString('en-KE')})`;
   return (
     <fieldset>
       <legend className="text-sm font-medium text-ink">Amount (KSh)</legend>
-      <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-5">
+      <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4">
         {presets.map((a) => {
           const on = Number(value) === a;
           return (
@@ -66,13 +81,16 @@ export function AmountPicker({ presets, value, onChange, min, max, error }) {
         <input
           inputMode="numeric"
           autoComplete="off"
-          placeholder={`Or type your own amount (${min.toLocaleString('en-KE')} to ${max.toLocaleString('en-KE')})`}
+          placeholder={rangeHint}
           value={isPreset ? '' : value}
-          onChange={(e) => onChange(e.target.value.replace(/\D/g, '').slice(0, 6))}
+          onChange={(e) => onChange(e.target.value.replace(/\D/g, '').slice(0, 9))}
           className={inputClass}
           aria-invalid={Boolean(error)}
         />
       </label>
+      <p className="mt-2 text-sm text-ink/55">
+        Give as little as KSh {min.toLocaleString('en-KE')}. There is no upper limit.
+      </p>
       {error && (
         <p role="alert" className="mt-2 text-sm text-rust">
           {error}

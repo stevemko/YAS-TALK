@@ -1,5 +1,15 @@
 // Small helpers shared by the events cards, list and detail pages.
 
+// Posters that ship with the website, so the event page never depends on backend media.
+export const LAUNCH_POSTER = '/images/yastalk-phase-one-launch.png';
+const BUNDLED_POSTERS = {
+  'yastalk-app-phase-one-launch': LAUNCH_POSTER,
+};
+
+export function eventImage(event) {
+  return BUNDLED_POSTERS[event?.slug] || event?.image || '';
+}
+
 export function dateParts(iso) {
   const d = new Date(iso);
   return {

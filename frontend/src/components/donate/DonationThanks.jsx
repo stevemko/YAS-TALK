@@ -6,7 +6,7 @@ import { primaryBtn, secondaryBtn } from './shared';
 
 // The "thank you" moment after a gift. Sharing on WhatsApp is how most gifts spread here.
 export default function DonationThanks({ headingRef, name, amount, receipt, note, bare = false }) {
-  const shareText = `I just supported YasTalk, the translation app for English, French, Lingala, Swahili and Arabic. Join me: ${SITE.url}/donate`;
+  const shareText = `I just supported YasTalk, the translation app that speaks English, French, Lingala, Swahili, Arabic and more. Join me: ${SITE.url}/donate`;
   return (
     <div className={bare ? 'py-4 text-center' : 'relative overflow-hidden rounded-3xl border border-ink/10 bg-white p-8 text-center shadow-sm sm:p-10'}>
       <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-gold">

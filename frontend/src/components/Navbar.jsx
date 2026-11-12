@@ -91,13 +91,13 @@ export default function Navbar() {
     { to: '/app', label: t.nav.app },
     { to: '/pricing', label: copy.nav.plans },
     { to: '/events', label: copy.nav.events },
+    { to: '/languages', label: t.nav.languages },
     { id: 'about', label: t.nav.about },
     { id: 'contact', label: t.nav.contact },
   ];
   // The mobile menu also lists the other sections of the home page.
   const moreSections = [
     { id: 'services', label: t.nav.services },
-    { id: 'languages', label: t.nav.languages },
     { id: 'stories', label: t.nav.testimonials },
   ];
 
@@ -203,6 +203,8 @@ export default function Navbar() {
           </button>
         </div>
       </nav>
+
+      <div aria-hidden="true" className="h-0.5 w-full bg-gradient-to-r from-leaf via-lagoon to-gold opacity-80" />
 
       {menuOpen && (
         <div className="max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-paper/10 bg-night px-5 pb-6 lg:hidden">

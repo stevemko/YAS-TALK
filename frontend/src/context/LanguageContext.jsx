@@ -5,6 +5,26 @@ const LanguageContext = createContext(null);
 
 const STORAGE_KEY = 'yastalk-lang';
 
+function mergeDeep(base, extra = {}) {
+  const out = {};
+  for (const key of Object.keys(base)) {
+    const baseValue = base[key];
+    const extraValue = extra?.[key];
+    out[key] =
+      baseValue && typeof baseValue === 'object' && !Array.isArray(baseValue)
+        ? mergeDeep(baseValue, extraValue)
+        : (extraValue ?? baseValue);
+  }
+  return out;
+}
+
+const DICTIONARIES = Object.fromEntries(
+  Object.entries(translations).map(([code, dict]) => [
+    code,
+    code === 'en' ? dict : mergeDeep(translations.en, dict),
+  ])
+);
+
 function getInitialLanguage() {
   if (typeof window === 'undefined') return 'en';
   const saved = window.localStorage.getItem(STORAGE_KEY);
@@ -29,7 +49,7 @@ export function LanguageProvider({ children }) {
       lang,
       setLang,
       isRtl: meta.rtl,
-      t: translations[lang],
+      t: DICTIONARIES[lang] || DICTIONARIES.en,
       languages: LANGUAGES,
     }),
     [lang, meta.rtl]

@@ -10,27 +10,22 @@ import mhmedImg from '../images/mhmed.jpg';
 
 const teamMembers = [
   {
-    name: "Mirindi Jacques Emmanuel",
-    role: "Co-Founder & CEO",
-    shortBio: "Born in 1994 in the DRC, raised in Bujumbura, Burundi, with a background in digital financial services since 2015...",
+    name: "Jacques Emmanuel Mirindi",
+    role: "Founder & CEO of Mirinova Technologies",
+    shortBio: "Entrepreneur and strategist leading Yas Talk, an app built to break down language barriers through instant, multimodal translation.",
     fullBio: [
-      "Born in 1994 in the Democratic Republic of Congo, I grew up in Bujumbura, Burundi. Very early on, I developed an interest in technology and digital financial services.",
-      "I began my professional career as an Airtel Money agent, then gained experience on several transfer and digital financial service platforms such as Cash App and WorldRemit.",
-      "Since 2015, I have been actively involved in the technology field, which has gradually strengthened my vision of digital innovation in Africa.",
-      "In 2026, I officially founded Yas Talk, a company co-founded with Mirindi Bahati Yasmine Muchepe, with the aim of developing modern and accessible digital solutions, while also facilitating communication and reducing language barriers through Yas Talk."
+      "Entrepreneur and strategist, Jacques Emmanuel Mirindi leads the development of Yas Talk, an innovative application designed to break down language barriers and simplify global communication through instant, multimodal translation (text, audio, and live calls).",
+      "Under his leadership, the team is committed to building modern, seamless technology that is accessible to all."
     ],
     image: ceoImg,
   },
   {
     name: "Mirindi Bahati Yasmine Muchepe",
-    role: "Co-Founder & Communication Administrator",
-    shortBio: "Born in 1994 in the DRC, educated at East Africa University in Kampala, with experience spanning UNHCR and La Voix du Peuple...",
+    role: "Co-Founder & Communications Manager at Mirinova Technologies",
+    shortBio: "Communications professional with a strong commitment to social impact, supporting Yas Talk's vision of bringing people closer together.",
     fullBio: [
-      "Born in 1994 in the Democratic Republic of Congo, Mirindi Bahati Yasmine Muchepe developed a strong interest in communication, social impact, and organizational development.",
-      "She pursued her studies at East Africa University in Kampala, where she gained knowledge and experience that strengthened her understanding of international environments and community engagement.",
-      "She began her professional journey by working with the United Nations High Commissioner for Refugees (UNHCR), an organization dedicated to supporting people affected by displacement and humanitarian challenges. This experience allowed her to develop valuable skills in communication, coordination, and working with diverse communities.",
-      "Later, she worked independently with a marketing company, La Voix du Peuple, where she contributed to communication and promotional activities, further developing her creativity and understanding of media and public engagement.",
-      "In 2026, she joined the Yas Talk project as a co-founder alongside Mirindi Jacques Emmanuel, contributing her experience, vision, and passion for communication to help build a platform focused on digital innovation, global connection, and breaking language barriers through technology."
+      "A communications professional with a strong commitment to social impact, Mirindi Bahati Yasmine Muchepe contributes to the development of Yas Talk by drawing on her experience in communications, marketing, and community engagement.",
+      "In her role, she supports the team’s vision of creating an innovative platform that brings people closer together and facilitates communication across language barriers."
     ],
     image: yasImg,
   },
@@ -70,7 +65,7 @@ export default function Team() {
   const [selectedMember, setSelectedMember] = useState(null);
 
   return (
-    <section id="about" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+    <section id="about" className="mx-auto max-w-6xl bg-gradient-to-b from-transparent via-mint/25 to-transparent px-5 py-20 sm:px-8 sm:py-28">
       <div className="max-w-2xl">
         <h2 className="font-display text-3xl font-semibold leading-tight text-balance text-ink sm:text-4xl lg:text-5xl">
           Meet the minds behind YasTalk
@@ -97,7 +92,7 @@ export default function Team() {
 
             {/* Name & Role */}
             <h3 className="mb-1 font-display text-lg font-semibold leading-snug text-ink">{member.name}</h3>
-            <p className="mb-3 text-sm font-medium text-[#8a5d00]">{member.role}</p>
+            <p className="mb-3 text-sm font-medium text-gold-deep">{member.role}</p>
             
             {/* Short Preview Bio */}
             <p className="mb-6 flex-grow text-sm leading-relaxed text-ink/70">{member.shortBio}</p>
@@ -105,7 +100,7 @@ export default function Team() {
             {/* Read Full Bio Button */}
             <button
               onClick={() => setSelectedMember(member)}
-              className="mt-auto rounded-full bg-gold/20 px-4 py-2 text-sm font-semibold text-[#6b4700] transition-colors hover:bg-gold/40"
+              className="mt-auto rounded-full bg-gold/20 px-4 py-2 text-sm font-semibold text-gold-deep transition-colors hover:bg-gold/40"
             >
               Read Full Biography
             </button>

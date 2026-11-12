@@ -1,11 +1,11 @@
-import { Camera, FileText, GraduationCap, Mic, MessagesSquare, Plane, Presentation, Store, Type, WifiOff } from 'lucide-react';
+import { Camera, FileText, GraduationCap, Mic, MessagesSquare, Plane, Presentation, Store, Type } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import yasPosterImg from '../images/yas-poster.jpg';
 import voiceDemoImg from '../images/voice-demo.jpg';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 
-const ICONS = { mic: Mic, text: Type, camera: Camera, offline: WifiOff, chat: MessagesSquare, document: FileText };
+const ICONS = { mic: Mic, text: Type, camera: Camera, chat: MessagesSquare, document: FileText };
 
 const AUDIENCES = [
   { Icon: GraduationCap, title: 'Students and researchers', body: 'Reach global learning resources, work with international peers and study across language divides.' },
@@ -19,7 +19,7 @@ export default function Services({ services }) {
   const list = services || [];
 
   return (
-    <section id="services" className="bg-paper px-5 py-20 sm:px-8 sm:py-28">
+    <section id="services" className="band-sun px-5 py-20 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-6xl">
         <SectionHeading title={t.services.title} subtitle={t.services.subtitle} />
 
@@ -44,7 +44,9 @@ export default function Services({ services }) {
               >
                 <span
                   className={`grid h-12 w-12 place-items-center rounded-2xl ${
-                    lead ? 'bg-gold text-ink' : 'bg-gold/20 text-[#8a5d00] group-hover:bg-gold group-hover:text-ink'
+                    lead
+                      ? 'bg-gold text-ink'
+                      : 'bg-gradient-to-br from-mint/70 via-sun/60 to-lagoon/20 text-teal group-hover:from-gold group-hover:to-gold group-hover:text-ink'
                   } transition-colors`}
                 >
                   <Icon size={22} aria-hidden="true" />
@@ -90,7 +92,7 @@ export default function Services({ services }) {
         </Reveal>
 
         {/* Voice */}
-        <Reveal className="mt-20 grid items-center gap-10 rounded-[2rem] bg-paper-soft p-7 sm:p-12 lg:grid-cols-2 lg:gap-14">
+        <Reveal className="mt-20 grid items-center gap-10 rounded-[2rem] bg-gradient-to-br from-mint/60 via-paper to-sun/60 p-7 sm:p-12 lg:grid-cols-2 lg:gap-14">
           <div className="order-2 lg:order-1">
             <h3 className="font-display text-3xl font-semibold text-ink sm:text-4xl">Speak naturally. We translate instantly.</h3>
             <p className="mt-4 text-lg leading-relaxed text-ink/70">

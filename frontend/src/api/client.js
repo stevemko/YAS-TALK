@@ -187,9 +187,9 @@ export async function subscribeToNewsletter(email) {
 
 /* ---- Needs a logged-in account ---- */
 
-// The server fills in your name and email from your account.
-export async function submitContactMessage({ subject = '', message }) {
-  const { data } = await api.post('/contact/', { subject, message });
+// Guests send their own name and email; the server overrides both for a logged-in sender.
+export async function submitContactMessage({ name = '', email = '', subject = '', message }) {
+  const { data } = await api.post('/contact/', { name, email, subject, message });
   return data;
 }
 

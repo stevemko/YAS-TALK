@@ -1,29 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  /* --- Color tokens (Integrated Poster & Brand Palette) --- */
-  --color-ink: #12211d;        /* Near-black forest-teal, primary dark bg */
-  --color-ink-soft: #1b322c;   /* Slightly lighter panels on dark bg */
-  --color-paper: #efe9dc;      /* Warm bone, primary light bg */
-  --color-paper-soft: #e5ddca; /* Subtle contrast on light bg */
-  --color-gold: #e3a527;       /* Marigold accent - primary CTA */
-  --color-teal: #1f6f64;       /* Secondary accent */
-  --color-rust: #b3472b;       /* Sparing emphasis / alerts */
-  
-  --color-night: #0b1714;      /* Deepest background: hero and footer */
-  /* Logo hues, used sparingly so the mark stays the brightest thing on the page */
-  --color-leaf: #159a5c;
-  --color-lagoon: #27b1b4;
-  --color-sky: #2f9be0;
+  /* --- Color tokens (Logo ribbon: emerald -> lagoon -> sky -> marigold) --- */
+  --color-ink: #10251f;        /* Deep forest, primary text */
+  --color-ink-soft: #1b3a32;   /* Slightly lighter panels on dark bg */
+  --color-paper: #fbf7ed;      /* Bright warm bone, primary light bg */
+  --color-paper-soft: #f4ecd9; /* Subtle contrast on light bg */
+  --color-gold: #f0b429;       /* Bright marigold - primary CTA */
+  --color-gold-deep: #c98a12;  /* Marigold for text on light backgrounds */
+  --color-teal: #17796e;       /* Readable brand teal */
+  --color-rust: #bf4a2b;       /* Sparing emphasis / alerts */
+
+  --color-night: #08201b;      /* Deepest background: hero and footer */
+  /* Logo hues, used generously for light and life */
+  --color-leaf: #16a765;
+  --color-lagoon: #28bcc0;
+  --color-sky: #369fe4;
+  --color-mint: #b9f2d6;       /* Soft highlight wash */
+  --color-sun: #ffd88a;        /* Warm highlight wash */
 
   --color-brand-green: #047857;/* Rich poster forest green */
   --color-brand-navy: #0f172a; /* Deep poster navy blue */
 
   /* --- Fonts --- */
   --font-display: "Fraunces", "Georgia", serif;
-  --font-body: "Inter", "Noto Sans Arabic", system-ui, sans-serif;
+  --font-body: "Inter", "Noto Sans Arabic", "Noto Sans Ethiopic", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --font-arabic: "Noto Sans Arabic", "Inter", sans-serif;
+  --font-ethiopic: "Noto Sans Ethiopic", "Inter", sans-serif;
 }
 
 html {
@@ -63,21 +67,6 @@ body {
   outline-offset: 3px;
 }
 
-/* Signature relay ticker: one phrase cycling through all 5 languages */
-@keyframes relay-cycle {
-  0%, 16% { opacity: 1; transform: translateY(0); }
-  20%, 100% { opacity: 0; transform: translateY(-0.4em); }
-}
-
-.relay-word {
-  animation: relay-cycle 6s infinite;
-}
-.relay-word:nth-child(1) { animation-delay: 0s; }
-.relay-word:nth-child(2) { animation-delay: 1.2s; }
-.relay-word:nth-child(3) { animation-delay: 2.4s; }
-.relay-word:nth-child(4) { animation-delay: 3.6s; }
-.relay-word:nth-child(5) { animation-delay: 4.8s; }
-
 .text-balance {
   text-wrap: balance;
 }
@@ -99,17 +88,45 @@ body {
   color: var(--color-brand-navy);
 }
 
-/* ---------- Relay ticker: show the first phrase still when motion is reduced ---------- */
-@media (prefers-reduced-motion: reduce) {
-  .relay-word:first-child { opacity: 1 !important; animation: none !important; }
-}
-
 /* ---------- Brand gradient text (the logo's colours), used once in the hero ---------- */
 .text-logo-gradient {
   background: linear-gradient(100deg, #3ad08a 0%, #27b1b4 42%, #f2b632 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* The same ribbon ramp, deepened so it stays legible on bright paper */
+.text-logo-gradient-deep {
+  background: linear-gradient(100deg, #0d8a50 0%, #0c7c7f 48%, #b57a06 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Light hero: sunlit paper with the logo's colours glowing in from the edges */
+.hero-aurora {
+  background:
+    radial-gradient(50% 55% at 84% 16%, rgba(40, 188, 192, 0.30), transparent 70%),
+    radial-gradient(46% 50% at 8% 82%, rgba(22, 167, 101, 0.20), transparent 70%),
+    radial-gradient(38% 42% at 55% 4%, rgba(255, 216, 138, 0.60), transparent 70%);
+}
+
+/* Soft colour washes for light bands, built from the logo palette */
+.band-mint {
+  background: linear-gradient(180deg, var(--color-paper) 0%, #eafaf1 55%, var(--color-paper) 100%);
+}
+.band-sun {
+  background: linear-gradient(180deg, var(--color-paper) 0%, #fff2d2 55%, var(--color-paper) 100%);
+}
+.band-lagoon {
+  background: linear-gradient(180deg, var(--color-paper) 0%, #e4f7f8 55%, var(--color-paper) 100%);
+}
+
+/* Fine dot texture for bright panels */
+.dot-grid {
+  background-image: radial-gradient(rgba(16, 37, 31, 0.10) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
 
 /* ---------- Greeting marquee ---------- */

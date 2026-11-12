@@ -5,7 +5,7 @@ import { usePlans } from '../data/usePlans';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 
-// The subscriptions, right on the home page: pick one and go straight to paying for it.
+// The subscriptions, right on the home page. Prices are shown here; buying happens in the app.
 export default function PlansTeaser() {
   const copy = useCopy();
   const c = copy.plans;
@@ -29,27 +29,35 @@ export default function PlansTeaser() {
           </Reveal>
         </div>
 
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
           {!plans
-            ? [0, 1, 2, 3].map((i) => <li key={i} className="h-72 animate-pulse rounded-3xl bg-paper/5" />)
+            ? [0, 1, 2, 3, 4].map((i) => <li key={i} className="h-72 animate-pulse rounded-3xl bg-paper/5" />)
             : plans.map((p, i) => (
                 <Reveal
                   as="li"
                   key={p.key}
                   delay={i * 0.07}
-                  className={`flex flex-col rounded-3xl p-6 ${
+                  className={`flex flex-col rounded-3xl p-5 ${
                     p.featured
                       ? 'bg-gold text-ink shadow-2xl shadow-gold/10 lg:-translate-y-3'
                       : 'border border-paper/15 bg-paper/5'
                   }`}
                 >
-                  <h3 className="font-display text-2xl font-semibold">{p.name}</h3>
+                  <h3 className="font-display text-xl font-semibold">{p.name}</h3>
                   <p className={`mt-1 text-sm ${p.featured ? 'text-ink/70' : 'text-paper/60'}`}>{p.tagline}</p>
                   <p className="mt-6 font-display leading-none">
-                    <span className={`mr-1.5 text-base ${p.featured ? 'text-ink/70' : 'text-paper/60'}`}>KSh</span>
-                    <span className="text-4xl font-semibold tabular-nums">{Number(p.amount).toLocaleString('en-KE')}</span>
+                    {Number(p.amount) === 0 ? (
+                      <span className="text-4xl font-semibold">Free</span>
+                    ) : (
+                      <>
+                        <span className={`mr-1.5 text-base ${p.featured ? 'text-ink/70' : 'text-paper/60'}`}>KSh</span>
+                        <span className="text-4xl font-semibold tabular-nums">{Number(p.amount).toLocaleString('en-KE')}</span>
+                      </>
+                    )}
                   </p>
-                  <p className={`mt-1 text-sm ${p.featured ? 'text-ink/70' : 'text-paper/60'}`}>{c.per}</p>
+                  <p className={`mt-1 text-sm ${p.featured ? 'text-ink/70' : 'text-paper/60'}`}>
+                    {p.billing || c.per}
+                  </p>
                   <ul className="mt-6 flex-1 space-y-2 text-sm">
                     {p.features.slice(0, 3).map((f) => (
                       <li key={f} className="flex gap-2">
@@ -59,12 +67,12 @@ export default function PlansTeaser() {
                     ))}
                   </ul>
                   <Link
-                    to={`/checkout/${p.key}`}
+                    to="/app"
                     className={`mt-7 rounded-full px-5 py-3 text-center font-semibold transition-transform hover:scale-[1.03] ${
                       p.featured ? 'bg-ink text-paper' : 'bg-gold text-ink'
                     }`}
                   >
-                    {c.cta} {p.name}
+                    {c.cta}
                   </Link>
                 </Reveal>
               ))}

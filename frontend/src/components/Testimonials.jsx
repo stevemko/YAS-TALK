@@ -29,7 +29,11 @@ const CASES = [
 
 export default function Stories() {
   return (
-    <section id="stories" className="bg-paper px-5 py-20 sm:px-8 sm:py-28">
+    <section id="stories" className="relative isolate overflow-hidden bg-paper px-5 py-20 sm:px-8 sm:py-28">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(45%_50%_at_8%_0%,rgba(255,216,138,0.35),transparent_70%),radial-gradient(40%_45%_at_95%_100%,rgba(40,188,192,0.14),transparent_70%)]"
+      />
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           title="Built for how the world actually talks"
@@ -45,7 +49,7 @@ export default function Stories() {
               className="flex flex-col justify-between rounded-3xl bg-night p-8 text-paper shadow-xl shadow-ink/10"
             >
               <div>
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gold/15 text-gold">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-leaf via-lagoon to-sky text-ink">
                   <Icon size={22} aria-hidden="true" />
                 </span>
                 <p className="mt-6 text-sm font-medium text-gold">{tag}</p>

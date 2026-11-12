@@ -7,7 +7,7 @@ export const SITE = {
   url: 'https://yas-talk.vercel.app',
 
   legalName: 'YasTalk',                       // EDIT: your registered business name
-  supportEmail: 'Yastalk@gmail.com',          // EDIT: the email people can reach you on (same one as the contact form)
+  supportEmail: 'Info@yastalk.com',           // the email people can reach you on (same one as the contact form)
   address: 'Nairobi, Kenya',                  // EDIT: your business address or city
   whatsapp: '',                               // EDIT: digits only, e.g. '254712345678'. The green chat button appears when set.
 

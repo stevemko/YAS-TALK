@@ -4,13 +4,13 @@ import { useCopy } from '../i18n/homeCopy';
 import { LogoMark } from './Logo';
 import Reveal from './Reveal';
 
-const AMOUNTS = [200, 500, 1000, 2500];
+const AMOUNTS = [5, 200, 1000, 2500];
 
 // A warm, plain appeal. Clicking an amount opens the donate page with that amount chosen.
 export default function DonateBand() {
   const c = useCopy().donate;
   return (
-    <section id="donate" className="relative isolate overflow-hidden bg-teal px-5 py-20 text-paper sm:px-8 sm:py-28">
+    <section id="donate" className="relative isolate overflow-hidden bg-[linear-gradient(135deg,#0f7f57_0%,#17796e_45%,#0b6076_100%)] px-5 py-20 text-paper sm:px-8 sm:py-28">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_85%_20%,rgba(242,182,50,0.22),transparent_70%),radial-gradient(50%_70%_at_10%_90%,rgba(11,23,21,0.55),transparent_70%)]" />
       <LogoMark className="pointer-events-none absolute -bottom-16 -right-24 -z-10 h-[26rem] opacity-[0.14] sm:h-[34rem]" />
 

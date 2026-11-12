@@ -30,8 +30,8 @@ function PlanCard({ subscription }) {
             {active ? <> is active until <strong>{until}</strong>.</> : <> ended on <strong>{until}</strong>.</>}
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <Link to={`/checkout/${subscription.plan}`} className="rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-ink hover:scale-105">
-              {active ? 'Add 30 days' : 'Renew'}
+            <Link to="/app" className="rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-ink hover:scale-105">
+              {active ? 'Add 30 days in the app' : 'Renew in the app'}
             </Link>
             <Link to="/pricing" className="rounded-full border border-ink/30 px-5 py-2.5 text-sm font-semibold text-ink hover:bg-ink/5">
               Change plan
@@ -40,8 +40,9 @@ function PlanCard({ subscription }) {
         </>
       ) : (
         <p className="mt-3 text-ink/70">
-          You do not have a plan yet.{' '}
-          <Link to="/pricing" className="font-medium text-ink underline decoration-gold underline-offset-4">See the plans</Link>.
+          You are on the <span className="font-medium text-ink">Freemium</span> plan: 25 text
+          translations and 4 audio translations, each with a 90-minute reset.{' '}
+          <Link to="/pricing" className="font-medium text-ink underline decoration-gold underline-offset-4">See the paid plans</Link>.
         </p>
       )}
     </section>

@@ -30,6 +30,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-night text-paper">
+      <div aria-hidden="true" className="h-1.5 w-full bg-gradient-to-r from-leaf via-lagoon to-gold" />
       <div className="mx-auto max-w-6xl px-5 pb-8 pt-16 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
           <div>
@@ -64,7 +65,7 @@ export default function Footer() {
                 <li><Link to="/app" className={linkClass}>{f.app}</Link></li>
                 <li><Link to="/pricing" className={linkClass}>{f.plans}</Link></li>
                 <li><Link to="/events" className={linkClass}>{f.events}</Link></li>
-                <li><a href="/#languages" onClick={toSection('languages')} className={linkClass}>{t.nav.languages}</a></li>
+                <li><Link to="/languages" className={linkClass}>{t.nav.roadmap}</Link></li>
               </ul>
             </nav>
             <nav aria-label={f.support}>

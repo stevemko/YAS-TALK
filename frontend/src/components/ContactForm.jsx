@@ -7,17 +7,12 @@ const inputClass =
   'w-full rounded-xl border border-white/15 bg-[#12211d] px-4 py-3.5 text-sm text-white placeholder-gray-500 transition-colors focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30';
 const labelClass = 'mb-2 block text-sm font-medium text-white';
 
-// Guests land back on this section after logging in.
-const GATE_STATE = {
-  from: { pathname: '/', search: '', hash: '#contact' },
-  reason: 'Log in or create an account to send a message to the YasTalk team.',
-};
-
 export default function Contact() {
   const { user, isAuthenticated } = useAuth();
-  const [form, setForm] = useState({ subject: '', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [sentTo, setSentTo] = useState('');
   const [error, setError] = useState('');
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -28,14 +23,17 @@ export default function Contact() {
     setSending(true);
     try {
       await submitContactMessage({
+        name: form.name.trim(),
+        email: form.email.trim(),
         subject: form.subject.trim(),
         message: form.message.trim(),
       });
+      setSentTo(isAuthenticated ? user.email : form.email.trim());
       setSent(true);
-      setForm({ subject: '', message: '' });
+      setForm({ name: '', email: '', subject: '', message: '' });
     } catch (err) {
       const { message, fields } = parseApiError(err);
-      setError(fields.message || fields.subject || message);
+      setError(fields.message || fields.email || fields.name || fields.subject || message);
     } finally {
       setSending(false);
     }
@@ -55,47 +53,21 @@ export default function Contact() {
           <p className="border-t border-white/10 pt-6 text-sm text-gray-300">
             Prefer email? Write to{' '}
             <a
-              href="mailto:Yastalk@gmail.com"
+              href="mailto:Info@yastalk.com"
               className="font-medium text-gold underline underline-offset-4"
             >
-              Yastalk@gmail.com
+              Info@yastalk.com
             </a>
           </p>
         </div>
 
         <div className="rounded-2xl border border-white/10 bg-white/5 p-6 shadow-xl backdrop-blur-md sm:p-8 lg:col-span-7">
-          {!isAuthenticated ? (
-            <div className="space-y-5 py-4">
-              <h3 className="font-display text-2xl font-semibold text-white">
-                Log in to send a message
-              </h3>
-              <p className="max-w-md text-sm leading-relaxed text-gray-300">
-                An account lets us reply to you and keeps your messages and payments in one
-                place. Browsing the site never needs one.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <Link
-                  to="/login"
-                  state={GATE_STATE}
-                  className="rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-[#d49622]"
-                >
-                  Log in
-                </Link>
-                <Link
-                  to="/signup"
-                  state={GATE_STATE}
-                  className="rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-gold hover:text-gold"
-                >
-                  Create account
-                </Link>
-              </div>
-            </div>
-          ) : sent ? (
+          {sent ? (
             <div className="space-y-4 py-10 text-center">
               <h3 className="font-display text-2xl font-bold text-white">Message sent</h3>
               <p className="mx-auto max-w-md text-sm text-gray-300">
                 Thank you. We have your message and will reply to{' '}
-                <span className="font-medium text-gold">{user.email}</span>.
+                <span className="font-medium text-gold">{sentTo}</span>.
               </p>
               <button
                 type="button"
@@ -104,16 +76,71 @@ export default function Contact() {
               >
                 Send another message
               </button>
+              {!isAuthenticated && (
+                <p className="mt-4 text-sm text-gray-400">
+                  Want a record of your messages and gifts?{' '}
+                  <Link to="/signup" className="font-medium text-gold underline underline-offset-4">
+                    Create a free account
+                  </Link>
+                  .
+                </p>
+              )}
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
-              <p className="text-sm text-gray-300">
-                Sending as{' '}
-                <span className="font-medium text-white">
-                  {[user.first_name, user.last_name].filter(Boolean).join(' ') || user.email}
-                </span>{' '}
-                ({user.email})
-              </p>
+              {isAuthenticated ? (
+                <p className="text-sm text-gray-300">
+                  Sending as{' '}
+                  <span className="font-medium text-white">
+                    {[user.first_name, user.last_name].filter(Boolean).join(' ') || user.email}
+                  </span>{' '}
+                  ({user.email})
+                </p>
+              ) : (
+                <>
+                  <p className="text-sm text-gray-300">
+                    No account needed to write to us. Leave your name and email so we can reply.
+                  </p>
+
+                  <div className="grid gap-6 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="contact-name" className={labelClass}>
+                        Your name
+                      </label>
+                      <input
+                        id="contact-name"
+                        name="name"
+                        type="text"
+                        required
+                        maxLength={120}
+                        autoComplete="name"
+                        value={form.name}
+                        onChange={handleChange}
+                        placeholder="Jane Doe"
+                        className={inputClass}
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="contact-email" className={labelClass}>
+                        Your email
+                      </label>
+                      <input
+                        id="contact-email"
+                        name="email"
+                        type="email"
+                        required
+                        maxLength={254}
+                        autoComplete="email"
+                        value={form.email}
+                        onChange={handleChange}
+                        placeholder="you@example.com"
+                        className={inputClass}
+                      />
+                    </div>
+                  </div>
+                </>
+              )}
 
               {error && (
                 <p

@@ -5,7 +5,7 @@ import { useCopy } from '../i18n/homeCopy';
 import { SITE } from '../config/site';
 
 // Buttons that stay with the visitor while they scroll: Donate, WhatsApp (if set), back to top.
-const HIDE_ON = ['/donate', '/checkout', '/login', '/signup', '/forgot-password', '/reset-password', '/verify-email'];
+const HIDE_ON = ['/donate', '/login', '/signup', '/forgot-password', '/reset-password', '/verify-email'];
 
 export default function FloatingActions() {
   const copy = useCopy();

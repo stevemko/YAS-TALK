@@ -107,11 +107,11 @@ export default function TheApp() {
           
           <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-ink tracking-tight leading-[1.1]">
             Your pocket interpreter, <br />
-            <span className="text-gold">in five languages</span>
+            <span className="text-gold">for every conversation</span>
           </h2>
           
           <p className="text-ink/80 text-base sm:text-lg leading-relaxed font-light">
-            One tap to start talking. YasTalk listens, translates, and speaks back — connecting communities across English, French, Lingala, Swahili, and Arabic without missing a beat.
+            One tap to start talking. YasTalk listens, translates, and speaks back — connecting communities across Amharic, Arabic, English, French, Hausa, Lingala, Portuguese, Spanish, Swahili and Yoruba without missing a beat.
           </p>
 
           {/* Interactive Screen Switcher Tabs */}
@@ -192,7 +192,7 @@ export default function TheApp() {
           <div className="w-10 h-10 rounded-xl bg-gold/20 border border-gold/30 text-gold flex items-center justify-center font-bold text-lg">✓</div>
           <h3 className="font-display text-2xl font-bold">How YasTalk Fills It</h3>
           <p className="text-gray-300 text-sm leading-relaxed font-light">
-            YasTalk bridges the divide with context-aware interpretation optimized specifically for English, French, Lingala, Swahili, and Arabic. It enables fluid, human-to-human dialogue across borders instantly through voice, text, and visual tools.
+            YasTalk bridges the divide with context-aware interpretation for Amharic, Arabic, English, French, Hausa, Lingala, Portuguese, Spanish, Swahili and Yoruba. It enables fluid, human-to-human dialogue across borders instantly through voice, text, and visual tools.
           </p>
         </div>
 

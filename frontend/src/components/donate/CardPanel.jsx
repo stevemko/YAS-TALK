@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Lock } from 'lucide-react';
 import { donateCard, parseApiError } from '../../api/client';
 import { formatKsh } from '../../data/plans';
-import { AmountPicker, DonorFields, primaryBtn } from './shared';
+import { AmountPicker, DonorFields, amountProblem, primaryBtn } from './shared';
 
 // Give by card: we hand the donor to Paystack's secure page, so card details never touch our site.
 export default function CardPanel({ config, amount, setAmount, donor, setDonor }) {
@@ -17,8 +17,9 @@ export default function CardPanel({ config, amount, setAmount, donor, setDonor }
     setAmountError('');
     setEmailError('');
     const n = Number(amount);
-    if (!n || n < config.min_amount || n > config.max_amount) {
-      setAmountError(`Enter an amount between ${formatKsh(config.min_amount)} and ${formatKsh(config.max_amount)}.`);
+    const badAmount = amountProblem(n, config);
+    if (badAmount) {
+      setAmountError(badAmount);
       return;
     }
     if (!/^\S+@\S+\.\S+$/.test(donor.email.trim())) {

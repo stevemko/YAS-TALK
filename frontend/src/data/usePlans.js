@@ -13,6 +13,7 @@ function build(apiPlans) {
       amount: p.amount,
       name: planName(p.key),
       tagline: copy.tagline || '',
+      billing: copy.billing || '',
       features: copy.features || [],
       featured: Boolean(copy.featured),
     };

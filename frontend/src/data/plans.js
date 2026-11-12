@@ -10,27 +10,58 @@
 
 export const BILLING_LABEL = 'per month';
 
+// PLACEHOLDER limits: real text/voice lengths will be confirmed before launch.
 export const PLAN_COPY = {
+  free: {
+    name: 'Freemium',
+    tagline: 'Try YasTalk before you subscribe',
+    billing: 'free forever',
+    features: [
+      '25 text translations, then a 90-minute reset',
+      '4 audio translations, then a 90-minute reset',
+      'Every launch language',
+      'No card, no subscription',
+    ],
+  },
   mini: {
     name: 'Mini',
     tagline: 'For quick messages',
-    features: ['Text translation', 'English, French, Lingala, Swahili and Arabic'],
+    features: [
+      'Unlimited translations',
+      'Text up to 1,000 characters',
+      'Voice notes up to 5 minutes',
+      'Every launch language',
+    ],
   },
   basic: {
     name: 'Basic',
     tagline: 'For talking, not just typing',
-    features: ['Everything in Mini', 'Voice translation'],
+    features: [
+      'Everything in Mini',
+      'Text up to 2,500 characters',
+      'Voice notes up to 10 minutes',
+    ],
   },
   standard: {
     name: 'Standard',
     tagline: 'For real conversations',
-    features: ['Everything in Basic', 'Live conversation mode', 'Camera translation'],
+    features: [
+      'Everything in Basic',
+      'Text up to 5,000 characters',
+      'Voice notes up to 30 minutes',
+      'Live conversation & camera translation',
+    ],
     featured: true,
   },
   premium: {
     name: 'Premium',
-    tagline: 'For everything, even offline',
-    features: ['Everything in Standard', 'Offline language packs', 'Document translation'],
+    tagline: 'For everything, wherever you are',
+    features: [
+      'Everything in Standard',
+      'Text up to 10,000 characters',
+      'Voice notes up to 60 minutes',
+      'Document translation & priority support',
+    ],
   },
 };
 
