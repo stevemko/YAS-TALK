@@ -203,6 +203,12 @@ export async function fetchPaymentStatus(id) {
   return data;
 }
 
+// Starts an IntaSend hosted checkout for a plan. Returns { checkout_url, payment_id }.
+export async function startPlanCheckout(plan) {
+  const { data } = await api.post('/payments/intasend/checkout/', { plan });
+  return data;
+}
+
 export async function fetchPayments() {
   const { data } = await api.get('/payments/');
   return data;

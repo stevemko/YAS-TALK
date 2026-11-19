@@ -7,7 +7,7 @@ export default function Terms() {
   return (
     <LegalPage
       title="Terms and refund policy"
-      updated="29 October 2026"
+      updated="20 November 2026"
       intro={`These terms apply when you use the YasTalk website and app, run by ${SITE.legalName}. By creating an account, paying for a plan or giving a gift, you agree to them.`}
       sections={[
         {
@@ -19,7 +19,8 @@ export default function Terms() {
         {
           heading: 'Plans and payments',
           list: [
-            'Prices are shown in Kenyan shillings (KSh) and are paid through M-Pesa from this website.',
+            'YasTalk has two plans: Freemium, which is free, and Premium at $4.99 a month. The amount actually charged is shown in Kenyan shillings (KSh) on the checkout page.',
+            'Payments are handled by IntaSend, which accepts M-Pesa, card and bank transfer, and pays the money into our bank account. We never see your card number or M-Pesa PIN.',
             'Each successful payment gives you 30 days of the plan you chose. Plans do not renew by themselves: you pay again when you want more time. Paying while your plan is still active adds 30 days on top of the time you have left.',
             'Your plan is linked to your account. We may change plan features and prices, and tell you before a change affects a payment you have not made yet.',
             'The YasTalk app is opening in early access. Features described on this site may arrive in stages.',
@@ -28,7 +29,7 @@ export default function Terms() {
         {
           heading: 'Refunds',
           paragraphs: [
-            'If you were charged by mistake, charged twice, or paid but did not get your plan, write to us within 14 days with your M-Pesa code. If we find the problem is ours, we will fix it or refund you to the same M-Pesa number. We do not refund time you have already used.',
+            'If you were charged by mistake, charged twice, or paid but did not get your plan, write to us within 14 days with your IntaSend reference or M-Pesa code. If we find the problem is ours, we will fix it or refund you to the same account or number you paid from. We do not refund time you have already used.',
           ],
         },
         {

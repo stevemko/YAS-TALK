@@ -1,6 +1,7 @@
 import { useLanguage } from '../context/LanguageContext';
 import PhoneMockup from '../components/PhoneMockup';
-import { ConversationScreen, VoiceScreen, CameraScreen } from '../components/AppScreens';
+import { ConversationScreen } from '../components/AppScreens';
+import AppGallery from '../components/AppGallery';
 import StoreBadges from '../components/StoreBadges';
 
 const STEP_NUMBERS = ['01', '02', '03'];
@@ -8,12 +9,6 @@ const STEP_NUMBERS = ['01', '02', '03'];
 export default function AppShowcase() {
   const { t, languages } = useLanguage();
   const p = t.appPage;
-
-  const screens = [
-    { Screen: ConversationScreen, title: p.screen1Title, body: p.screen1Body },
-    { Screen: VoiceScreen, title: p.screen2Title, body: p.screen2Body },
-    { Screen: CameraScreen, title: p.screen3Title, body: p.screen3Body },
-  ];
 
   const steps = [p.how1, p.how2, p.how3];
 
@@ -51,29 +46,8 @@ export default function AppShowcase() {
         </div>
       </section>
 
-      {/* Screens showcase */}
-      <section className="bg-paper px-5 py-20 sm:px-8 sm:py-28">
-        <div className="mx-auto max-w-6xl">
-          <div className="max-w-xl">
-            <h2 className="text-balance font-display text-3xl font-semibold sm:text-4xl">
-              {p.screensTitle}
-            </h2>
-            <p className="mt-3 text-ink/70">{p.screensSubtitle}</p>
-          </div>
-
-          <div className="mt-14 grid gap-12 sm:grid-cols-3">
-            {screens.map(({ Screen, title, body }, i) => (
-              <div key={i} className="flex flex-col items-center text-center">
-                <PhoneMockup className="mb-6">
-                  <Screen />
-                </PhoneMockup>
-                <h3 className="font-display text-lg font-semibold">{title}</h3>
-                <p className="mt-2 max-w-[220px] text-sm leading-relaxed text-ink/65">{body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Real screens from the app */}
+      <AppGallery eyebrow={p.eyebrow} />
 
       {/* How it works */}
       <section className="bg-ink-soft px-5 py-20 text-paper sm:px-8 sm:py-24">

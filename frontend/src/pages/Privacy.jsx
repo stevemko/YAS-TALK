@@ -7,14 +7,14 @@ export default function Privacy() {
   return (
     <LegalPage
       title="Privacy policy"
-      updated="29 October 2026"
+      updated="20 November 2026"
       intro={`${SITE.legalName} ("we", "us") runs the YasTalk website and app. This page explains what personal information we collect, why, and the choices you have. We follow the Kenya Data Protection Act, 2019.`}
       sections={[
         {
           heading: 'What we collect',
           list: [
             'Account details: your name, email address, optional phone number, and a password that we store only in scrambled (hashed) form.',
-            'Plan payments: the plan, amount, date, the phone number used for M-Pesa and the M-Pesa receipt code. We never see your M-Pesa PIN.',
+            'Plan payments: the plan, amount, date, the payment method you chose, and the transaction reference. Card and M-Pesa details are entered on IntaSend and are never sent to us.',
             'Donations: the amount, method and date, plus any name, email, message and phone number you choose to give. For crypto we keep the transaction hash you send us. Crypto transfers are public on the blockchain.',
             'Messages and waitlist: what you write to us and the email you give to join the waitlist.',
             'Security records: login attempts with the time, IP address and browser type, so we can spot and block abuse.',
@@ -36,7 +36,8 @@ export default function Privacy() {
             'We do not sell your personal information. We use trusted companies to run the service, and they only receive what they need:',
           ],
           list: [
-            'Safaricom (M-Pesa) to take payments and gifts.',
+            'IntaSend to take plan payments by M-Pesa, card or bank transfer, and to pay the money into our bank account.',
+            'Safaricom (M-Pesa) to take gifts.',
             'Paystack to take card gifts. Your card details go to Paystack, never to us.',
             'Brevo to send our emails.',
             'Neon, Render and Vercel for our database and hosting, and Cloudinary for images.',

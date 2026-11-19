@@ -5,6 +5,7 @@ export const SITE = {
   name: 'YasTalk',
   tagline: 'Talk. Understood.',
   url: 'https://yas-talk.vercel.app',
+  appUrl: 'https://yas-talk-app.vercel.app',   // the live product app
 
   legalName: 'YasTalk',                       // EDIT: your registered business name
   supportEmail: 'Info@yastalk.com',           // the email people can reach you on (same one as the contact form)

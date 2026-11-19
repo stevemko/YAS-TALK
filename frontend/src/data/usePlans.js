@@ -1,17 +1,22 @@
 import { useCallback, useEffect, useState } from 'react';
 import { fetchPlans } from '../api/client';
-import { PLAN_COPY, planName } from './plans';
+import { FALLBACK_PLANS, PLAN_COPY, planName } from './plans';
 
 // Prices barely change, so keep them for the whole visit instead of refetching per page.
 let cached = null;
 
+const ORDER = ['free', 'premium'];
+
 function build(apiPlans) {
-  return apiPlans.map((p) => {
-    const copy = PLAN_COPY[p.key] || {};
+  const byKey = new Map((apiPlans || []).map((p) => [p.key, p]));
+  return ORDER.map((key) => {
+    const copy = PLAN_COPY[key] || {};
+    const api = byKey.get(key) || FALLBACK_PLANS.find((p) => p.key === key) || {};
     return {
-      key: p.key,
-      amount: p.amount,
-      name: planName(p.key),
+      key,
+      amount: Number(api.amount) || 0,
+      usd: key === 'premium' ? Number(api.usd) || 4.99 : 0,
+      name: planName(key),
       tagline: copy.tagline || '',
       billing: copy.billing || '',
       features: copy.features || [],
@@ -21,7 +26,7 @@ function build(apiPlans) {
 }
 
 export function usePlans() {
-  const [plans, setPlans] = useState(cached);
+  const [plans, setPlans] = useState(cached || build(FALLBACK_PLANS));
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
@@ -30,7 +35,7 @@ export function usePlans() {
     let cancelled = false;
     fetchPlans()
       .then((data) => {
-        cached = build(data.plans || []);
+        cached = build(data.plans);
         if (!cancelled) {
           setPlans(cached);
           setError(false);

@@ -2,6 +2,7 @@ import Hero from '../components/Hero';
 import LanguageMarquee from '../components/LanguageMarquee';
 import Services from '../components/Services';
 import Showcase from '../components/Showcase';
+import AppGallery from '../components/AppGallery';
 import Benefits from '../components/Benefits';
 import Languages from '../components/Languages';
 import LaunchBand from '../components/LaunchBand';
@@ -22,6 +23,7 @@ export default function HomePage({ data }) {
       <LanguageMarquee />
       <Services services={data.services} />
       <Showcase />
+      <AppGallery />
       <Benefits />
       <Languages languages={data.languages} />
       <LaunchBand />

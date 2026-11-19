@@ -139,7 +139,7 @@ export default function Signup() {
           type="tel"
           autoComplete="tel"
           placeholder="0712345678"
-          hint="Used to pre-fill your M-Pesa number when you pay."
+          hint="So we can reach you about your account. Payment numbers are entered at checkout."
           value={form.phone}
           onChange={handleChange}
           error={fieldErrors.phone}

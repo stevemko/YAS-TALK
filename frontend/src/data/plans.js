@@ -1,69 +1,44 @@
-// What each plan shows on the pricing and checkout pages.
-//
-// The KEYS (mini, basic, standard, premium) must match PLANS in the backend
-// (core/payment_views.py). PRICES are deliberately NOT here: the server owns them
-// and the site reads them from GET /api/payments/plans/, so the price on screen
-// is always the price that gets charged.
-//
-// DRAFT COPY: replace the names, taglines and features below with what each
-// plan really includes.
-
+// The two plans the app ships with. Keys must match PLANS in the backend
+// (core/payment_views.py). Prices are owned by the server and read from
+// GET /api/payments/plans/; the copy below is what each card explains.
 export const BILLING_LABEL = 'per month';
 
-// PLACEHOLDER limits: real text/voice lengths will be confirmed before launch.
 export const PLAN_COPY = {
   free: {
     name: 'Freemium',
-    tagline: 'Try YasTalk before you subscribe',
-    billing: 'free forever',
+    tagline: 'Everything you need to start talking',
+    billing: 'Free forever',
     features: [
-      '25 text translations, then a 90-minute reset',
-      '4 audio translations, then a 90-minute reset',
-      'Every launch language',
-      'No card, no subscription',
+      'Unlimited non-translated text and group messaging',
+      '25 translated text messages per 90-minute period, then a 90-minute waiting period',
+      'Audio up to 3 minutes, plus 4 translated voice notes up to 90 seconds each per day',
+      'Calls with any Freemium participant last up to 10 minutes, with a warning at 8 minutes',
     ],
-  },
-  mini: {
-    name: 'Mini',
-    tagline: 'For quick messages',
-    features: [
-      'Unlimited translations',
-      'Text up to 1,000 characters',
-      'Voice notes up to 5 minutes',
-      'Every launch language',
-    ],
-  },
-  basic: {
-    name: 'Basic',
-    tagline: 'For talking, not just typing',
-    features: [
-      'Everything in Mini',
-      'Text up to 2,500 characters',
-      'Voice notes up to 10 minutes',
-    ],
-  },
-  standard: {
-    name: 'Standard',
-    tagline: 'For real conversations',
-    features: [
-      'Everything in Basic',
-      'Text up to 5,000 characters',
-      'Voice notes up to 30 minutes',
-      'Live conversation & camera translation',
-    ],
-    featured: true,
   },
   premium: {
     name: 'Premium',
-    tagline: 'For everything, wherever you are',
+    tagline: 'Unlimited translation and longer calls',
+    billing: 'per month',
+    featured: true,
     features: [
-      'Everything in Standard',
-      'Text up to 10,000 characters',
-      'Voice notes up to 60 minutes',
-      'Document translation & priority support',
+      'Unlimited translated text messages',
+      'Unlimited translated voice notes, up to 90 seconds each',
+      'Calls with only Premium participants last up to 45 minutes, with a warning at 43',
+      'Live translated calls included for Premium calls up to 45 minutes',
+      'Non-translated audio remains limited to 3 minutes',
     ],
   },
 };
+
+// Local fallback so the site renders the right plans even before the API answers.
+export const FALLBACK_PLANS = [
+  { key: 'free', amount: 0, usd: 0 },
+  { key: 'premium', amount: 650, usd: 4.99 },
+];
+
+export function formatUsd(value) {
+  return `$${Number(value).toFixed(2)}`;
+}
 
 export function formatKsh(amount) {
   return `KSh ${Number(amount).toLocaleString('en-KE')}`;
