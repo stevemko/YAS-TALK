@@ -99,6 +99,8 @@ const translations = {
       point2Body: 'Markets, clinics, classrooms, family calls — not just business meetings.',
       point3Title: 'Growing with our community',
       point3Body: 'New languages are in development all the time. Your feedback shapes which come next.',
+      registeredTitle: 'Registered company',
+      certificateCta: 'View certificate of incorporation (PDF)',
     },
     testimonials: {
       eyebrow: 'Early feedback',

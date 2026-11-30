@@ -10,6 +10,7 @@ export const SITE = {
   legalName: 'Mirinova Technologies Ltd',     // registered name on the certificate of incorporation
   registrationNumber: 'PVT-OD16QKOA',         // Companies Act, 2015 (Kenya)
   incorporated: '23 October 2026',
+  certificateUrl: '/legal/PVT-OD16QKOA-certificate-of-incorporation.pdf',  // served from public/legal
   supportEmail: 'info@yastalk.com',           // the email people can reach you on (same one as the contact form)
   address: 'Vumira House, Mchumbi Road, Starehe District, Nairobi, Kenya',
   whatsapp: '',                               // EDIT: digits only, e.g. '254712345678'. The green chat button appears when set.

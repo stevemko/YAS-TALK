@@ -98,7 +98,16 @@ export default function Footer() {
           <p className="mt-3 text-xs leading-relaxed text-paper/40">
             YasTalk is a product of {SITE.legalName}, a private limited company registered in
             Kenya under the Companies Act, 2015 (certificate no. {SITE.registrationNumber},
-            incorporated {SITE.incorporated}). {SITE.address}.
+            incorporated {SITE.incorporated}). {SITE.address}.{' '}
+            <a
+              href={SITE.certificateUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="underline decoration-paper/30 underline-offset-2 transition-colors hover:text-gold"
+            >
+              View the certificate of incorporation (PDF)
+            </a>
+            .
           </p>
         </div>
       </div>

@@ -1,4 +1,6 @@
+import { BadgeCheck } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { SITE } from '../config/site';
 
 export default function About() {
   const { t } = useLanguage();
@@ -28,6 +30,32 @@ export default function About() {
               <p className="mt-1.5 text-sm leading-relaxed text-ink/65">{p.body}</p>
             </div>
           ))}
+
+          <a
+            href={SITE.certificateUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="group flex items-start gap-4 rounded-2xl border border-ink/10 bg-white p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-teal/50 hover:shadow-lg hover:shadow-ink/5"
+          >
+            <BadgeCheck
+              size={26}
+              aria-hidden="true"
+              className="mt-0.5 shrink-0 text-teal"
+            />
+            <span>
+              <span className="block font-display text-lg font-semibold text-ink">
+                {t.about.registeredTitle}
+              </span>
+              <span className="mt-1 block text-sm leading-relaxed text-ink/65">
+                {SITE.legalName} · certificate no. {SITE.registrationNumber}, incorporated{' '}
+                {SITE.incorporated}, under the Companies Act, 2015.
+              </span>
+              <span className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-teal group-hover:underline">
+                {t.about.certificateCta}
+                <span aria-hidden="true">→</span>
+              </span>
+            </span>
+          </a>
         </div>
       </div>
     </section>
