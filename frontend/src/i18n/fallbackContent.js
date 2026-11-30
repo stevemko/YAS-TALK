@@ -13,6 +13,11 @@ export const fallbackLanguages = [
   { id: 8, code: 'es', name_en: 'Spanish', native_name: 'Español', flag_emoji: '🇪🇸', is_rtl: false, order: 8 },
   { id: 9, code: 'sw', name_en: 'Swahili', native_name: 'Kiswahili', flag_emoji: '🇰🇪', is_rtl: false, order: 9 },
   { id: 10, code: 'yo', name_en: 'Yoruba', native_name: 'Yorùbá', flag_emoji: '🇳🇬', is_rtl: false, order: 10 },
+  { id: 11, code: 'rw', name_en: 'Kinyarwanda', native_name: 'Ikinyarwanda', flag_emoji: '🇷🇼', is_rtl: false, order: 11 },
+  { id: 12, code: 'lg', name_en: 'Luganda', native_name: 'Luganda', flag_emoji: '🇺🇬', is_rtl: false, order: 12 },
+  { id: 13, code: 'om', name_en: 'Oromo', native_name: 'Afaan Oromoo', flag_emoji: '🇪🇹', is_rtl: false, order: 13 },
+  { id: 14, code: 'hi', name_en: 'Hindi', native_name: 'हिन्दी', flag_emoji: '🇮🇳', is_rtl: false, order: 14 },
+  { id: 15, code: 'zh', name_en: 'Mandarin Chinese', native_name: '中文', flag_emoji: '🇨🇳', is_rtl: false, order: 15 },
 ];
 
 export const fallbackServices = [

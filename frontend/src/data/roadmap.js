@@ -2,15 +2,10 @@
 // Native names are shown in their own script so the teaser feels real, not like a list of country names.
 
 export const NEXT_PHASE = [
-  { name: 'Mandarin', native: '中文', region: 'China and East Asia', rtl: false },
-  { name: 'Hindi', native: 'हिन्दी', region: 'India', rtl: false },
   { name: 'Russian', native: 'Русский', region: 'Russia and Central Asia', rtl: false },
   { name: 'German', native: 'Deutsch', region: 'Central Europe', rtl: false },
   { name: 'Italian', native: 'Italiano', region: 'Southern Europe', rtl: false },
-  { name: 'Luganda', native: 'Luganda', region: 'Uganda', rtl: false },
-  { name: 'Kinyarwanda', native: 'Ikinyarwanda', region: 'Rwanda', rtl: false },
   { name: 'Kirundi', native: 'Ikirundi', region: 'Burundi', rtl: false },
-  { name: 'Oromo', native: 'Afaan Oromoo', region: 'Ethiopia and the Horn', rtl: false },
   { name: 'Somali', native: 'Soomaali', region: 'Somalia and the Horn', rtl: false },
 ];
 
@@ -26,6 +21,11 @@ export const LIVE_REGION = {
   es: 'Spain, Latin America, Equatorial Guinea',
   sw: 'East Africa and beyond',
   yo: 'Nigeria, Benin and the diaspora',
+  rw: 'Rwanda and the Great Lakes',
+  lg: 'Uganda and the Buganda kingdom',
+  om: 'Ethiopia and the Horn',
+  hi: 'India and the diaspora',
+  zh: 'China and East Asia',
 };
 
 // Tailwind dot colours matching the language cards on the home page.
@@ -40,4 +40,9 @@ export const LIVE_DOT = {
   es: 'bg-[#c8553d]',
   sw: 'bg-gold',
   yo: 'bg-[#8a5d00]',
+  rw: 'bg-[#2f6fb0]',
+  lg: 'bg-[#7a8f2a]',
+  om: 'bg-[#c76b1f]',
+  hi: 'bg-[#b04a2f]',
+  zh: 'bg-[#b83232]',
 };

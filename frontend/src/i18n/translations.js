@@ -15,8 +15,20 @@ export const LANGUAGES = [
   { code: 'yo', label: 'Yoruba', native: 'Yorùbá', rtl: false, flag: '🇳🇬' },
 ];
 
+// Every language the app interprets. The site copy is translated into the ten
+// above; the rest are shown as live languages without a site-language switcher
+// entry, because LANGUAGES drives the switcher and still needs full copy.
+export const APP_LANGUAGES = [
+  ...LANGUAGES,
+  { code: 'rw', label: 'Kinyarwanda', native: 'Ikinyarwanda', rtl: false, flag: '🇷🇼' },
+  { code: 'lg', label: 'Luganda', native: 'Luganda', rtl: false, flag: '🇺🇬' },
+  { code: 'om', label: 'Oromo', native: 'Afaan Oromoo', rtl: false, flag: '🇪🇹' },
+  { code: 'hi', label: 'Hindi', native: 'हिन्दी', rtl: false, flag: '🇮🇳' },
+  { code: 'zh', label: 'Mandarin Chinese', native: '中文', rtl: false, flag: '🇨🇳' },
+];
+
 // The same sentence carried through every language, used by the hero relay
-// and the language marquee. Order matches LANGUAGES above.
+// and the language marquee. Order matches APP_LANGUAGES above.
 export const GREETINGS = [
   'Hello, how are you?',
   'ሰላም፣ እንደምን ነህ?',
@@ -28,6 +40,11 @@ export const GREETINGS = [
   'Hola, ¿cómo estás?',
   'Habari, u hali gani?',
   'Bawo ni, ṣe dáadáa?',
+  'Muraho, amakuru?',
+  'Ki kati, otya?',
+  'Akkam, akkam jirta?',
+  'नमस्ते, आप कैसे हैं?',
+  '你好，你好吗？',
 ];
 
 const translations = {
@@ -36,7 +53,7 @@ const translations = {
     hero: {
       eyebrow: 'YasTalk · real-time translation',
       title: 'Say it once. Be understood everywhere.',
-      subtitle: 'YasTalk is a translation app built for how people actually talk to each other — by voice, by text, and face to face — across English, Amharic, Arabic, French, Hausa, Lingala, Portuguese, Spanish, Swahili and Yoruba.',
+      subtitle: 'YasTalk is a translation app built for how people actually talk to each other — by voice, by text, and face to face — across English, Amharic, Arabic, French, Hausa, Lingala, Portuguese, Spanish, Swahili, Yoruba, Kinyarwanda, Luganda, Oromo, Hindi and Mandarin Chinese.',
       ctaPrimary: 'Join the waitlist',
       ctaSecondary: 'See how it works',
       relayLabel: 'One phrase, every language, no delay',
@@ -70,7 +87,7 @@ const translations = {
     languages: {
       eyebrow: 'Where we start',
       title: 'Every language, one relay',
-      subtitle: 'We chose English, Amharic, Arabic, French, Hausa, Lingala, Portuguese, Spanish, Swahili and Yoruba because together they connect the people we grew up talking to — and we are adding more as we go.',
+      subtitle: 'We started with English, Amharic, Arabic, French, Hausa, Lingala, Portuguese, Spanish, Swahili and Yoruba because together they connect the people we grew up talking to. Kinyarwanda, Luganda, Oromo, Hindi and Mandarin Chinese are live too, and we are adding more as we go.',
     },
     about: {
       eyebrow: 'About the project',
@@ -111,7 +128,7 @@ const translations = {
       liveTitle: 'Live today',
       liveBody: 'These languages ship with YasTalk from day one: voice, text, conversation and camera.',
       soonTitle: 'Next phase',
-      soonBody: 'Mandarin, Hindi, Russian, German, Italian, Luganda, Kinyarwanda, Kirundi, Oromo and Somali are in preparation. Native speakers review each pair before release.',
+      soonBody: 'Russian, German, Italian, Kirundi and Somali are in preparation. Native speakers review each pair before release.',
       note: 'Tell us your language on the waitlist form — the most requested ones are reviewed first.',
       cta: 'Join the waitlist',
       viewAll: 'View the full roadmap',
@@ -202,7 +219,7 @@ const translations = {
       liveTitle: 'ዛሬ በስራ ላይ',
       liveBody: 'እነዚህ ቋንቋዎች ከመጀመሪያው ቀን ጀምሮ ከያስቶክ ጋር ይመጣሉ፡ ድምፅ፣ ጽሑፍ፣ ውይይት እና ካሜራ።',
       soonTitle: 'ቀጣዩ ደረጃ',
-      soonBody: 'ማንዳሪን፣ ሂንዲ፣ ሩሲያኛ፣ ጀርመንኛ፣ ጣሊያንኛ፣ ሉጋንዳ፣ ኪንያርዋንዳ፣ ኪሩንዲ፣ ኦሮሞ እና ሶማሊ በዝግጅት ላይ ናቸው። አገር ተወላጅ ተናጋሪዎች ከመልቀቃቸው በፊት እያንዳንዱን ጥንድ ይገመግማሉ።',
+      soonBody: 'ሩሲያኛ፣ ጀርመንኛ፣ ጣሊያንኛ፣ ኪሩንዲ እና ሶማሊ በዝግጅት ላይ ናቸው። አገር ተወላጅ ተናጋሪዎች ከመልቀቃቸው በፊት እያንዳንዱን ጥንድ ይገመግማሉ።',
       note: 'በጥበቃ ዝርዝር ቅጹ ላይ ቋንቋዎን ይንገሩን — ብዙ ጥያቄ ያገኙት መጀመሪያ ይገመገማሉ።',
       cta: 'ወደ ዝርዝሩ ይቀላቀሉ',
       viewAll: 'ሙሉ መንገድ ካርታውን ይመልከቱ',
@@ -293,7 +310,7 @@ const translations = {
       liveTitle: 'متاحة اليوم',
       liveBody: 'هذه اللغات تأتي مع ياس توك من اليوم الأول: الصوت والنص والمحادثة والكاميرا.',
       soonTitle: 'المرحلة القادمة',
-      soonBody: 'الماندرين والهندية والروسية والألمانية والإيطالية واللوغاندا والكينيارواندا والكيروندي والأورومو والصومالية قيد الإعداد. يراجع متحدثون أصليون كل زوج قبل الإطلاق.',
+      soonBody: 'الروسية والألمانية والإيطالية والكيروندي والصومالية قيد الإعداد. يراجع متحدثون أصليون كل زوج قبل الإطلاق.',
       note: 'أخبرنا بلغتك في نموذج قائمة الانتظار — اللغات الأكثر طلباً تُراجع أولاً.',
       cta: 'انضم لقائمة الانتظار',
       viewAll: 'عرض خريطة اللغات كاملة',
@@ -384,7 +401,7 @@ const translations = {
       liveTitle: 'Disponibles aujourd’hui',
       liveBody: 'Ces langues sont livrées avec YasTalk dès le premier jour : voix, texte, conversation et caméra.',
       soonTitle: 'Prochaine phase',
-      soonBody: 'Le mandarin, l’hindi, le russe, l’allemand, l’italien, le luganda, le kinyarwanda, le kirundi, l’oromo et le somali sont en préparation. Des locuteurs natifs vérifient chaque paire avant la sortie.',
+      soonBody: 'Le russe, l’allemand, l’italien, le kirundi et le somali sont en préparation. Des locuteurs natifs vérifient chaque paire avant la sortie.',
       note: 'Indiquez votre langue dans le formulaire de la liste d’attente — les plus demandées sont étudiées en premier.',
       cta: 'Rejoindre la liste',
       viewAll: 'Voir la feuille de route complète',
@@ -475,7 +492,7 @@ const translations = {
       liveTitle: 'Aiki yau',
       liveBody: 'Waɗannan harsuna suna zuwa da YasTalk daga ranar farko: murya, rubutu, tattaunawa da kyamara.',
       soonTitle: 'Mataki na gaba',
-      soonBody: 'Mandarin, Hindi, Rashanci, Jamusanci, Italiyanci, Luganda, Kinyarwanda, Kirundi, Oromo da Somali ana shirye-shiryensu. Masu magana da asali suna duba kowane nau’i kafin fitarwa.',
+      soonBody: 'Rashanci, Jamusanci, Italiyanci, Kirundi da Somali ana shirye-shiryensu. Masu magana da asali suna duba kowane nau’i kafin fitarwa.',
       note: 'Faɗa mana harshenka a fom ɗin jerin jira — waɗanda aka fi nema ake fara dubawa.',
       cta: 'Shiga jerin jira',
       viewAll: 'Duba cikakken taswirar',
@@ -566,7 +583,7 @@ const translations = {
       liveTitle: 'Ezali kosala lelo',
       liveBody: 'Minoko oyo ezali na YasTalk banda mokolo ya liboso: mongongo, makomi, lisolo mpe kamera.',
       soonTitle: 'Etapa elandi',
-      soonBody: 'Mandarin, Hindi, Russe, Allemand, Italien, Luganda, Kinyarwanda, Kirundi, Oromo mpe Somali ezali na préparasyon. Bato ya minoko yango bazali kotala ndenge moko na moko liboso ya kobimisa.',
+      soonBody: 'Russe, Allemand, Italien, Kirundi mpe Somali ezali na préparasyon. Bato ya minoko yango bazali kotala ndenge moko na moko liboso ya kobimisa.',
       note: 'Yebisa biso lokota na yo na fɔmɛ ya liste — oyo bato esengi mingi nde bakotala liboso.',
       cta: 'Kokoma na liste',
       viewAll: 'Talá karte mobimba',
@@ -657,7 +674,7 @@ const translations = {
       liveTitle: 'Ativos hoje',
       liveBody: 'Estes idiomas chegam com o YasTalk desde o primeiro dia: voz, texto, conversa e câmara.',
       soonTitle: 'Próxima fase',
-      soonBody: 'Mandarim, híndi, russo, alemão, italiano, luganda, kinyarwanda, kirundi, oromo e somali estão em preparação. Falantes nativos revêem cada par antes do lançamento.',
+      soonBody: 'Russo, alemão, italiano, kirundi e somali estão em preparação. Falantes nativos revêem cada par antes do lançamento.',
       note: 'Diga-nos o seu idioma no formulário da lista de espera — os mais pedidos são revistos primeiro.',
       cta: 'Entrar na lista',
       viewAll: 'Ver o roteiro completo',
@@ -748,7 +765,7 @@ const translations = {
       liveTitle: 'Disponibles hoy',
       liveBody: 'Estos idiomas llegan con YasTalk desde el primer día: voz, texto, conversación y cámara.',
       soonTitle: 'Siguiente fase',
-      soonBody: 'Mandarín, hindi, ruso, alemán, italiano, luganda, kinyarwanda, kirundi, oromo y somalí están en preparación. Hablantes nativos revisan cada par antes del lanzamiento.',
+      soonBody: 'Ruso, alemán, italiano, kirundi y somalí están en preparación. Hablantes nativos revisan cada par antes del lanzamiento.',
       note: 'Dinos tu idioma en el formulario de la lista de espera: los más solicitados se revisan primero.',
       cta: 'Únete a la lista',
       viewAll: 'Ver la hoja de ruta completa',
@@ -839,7 +856,7 @@ const translations = {
       liveTitle: 'Zinapatikana leo',
       liveBody: 'Lugha hizi zinakuja na YasTalk tangu siku ya kwanza: sauti, maandishi, mazungumzo na kamera.',
       soonTitle: 'Awamu inayofuata',
-      soonBody: 'Mandarin, Kihindi, Kirusi, Kijerumani, Kiitaliano, Luganda, Kinyarwanda, Kirundi, Oromo na Somali zinaandaliwa. Wazungumzaji asilia wanakagua kila jozi kabla ya kutolewa.',
+      soonBody: 'Kirusi, Kijerumani, Kiitaliano, Kirundi na Somali zinaandaliwa. Wazungumzaji asilia wanakagua kila jozi kabla ya kutolewa.',
       note: 'Tuambie lugha yako kwenye fomu ya orodha — zinazoombwa zaidi hukaguliwa kwanza.',
       cta: 'Jiunge na orodha',
       viewAll: 'Tazama ramani kamili',
@@ -930,7 +947,7 @@ const translations = {
       liveTitle: 'Ń ṣiṣẹ́ lónìí',
       liveBody: 'Àwọn èdè wọ̀nyí wá pẹ̀lú YasTalk láti ọjọ́ àkọ́kọ́: ohùn, ìkọ̀wé, ìjíròrò àti kámẹ́rà.',
       soonTitle: 'Ìpele tó ń bọ̀',
-      soonBody: 'Mandarin, Hindi, Rọ́ṣíà, Jámánì, Ítálì, Luganda, Kinyarwanda, Kirundi, Oromo àti Somali ń wà ní ìmúrasílẹ̀. Àwọn èdè ìbílẹ̀ ń ṣàyẹ̀wò kọ̀ọ̀kan kí wọ́n tó jáde.',
+      soonBody: 'Rọ́ṣíà, Jámánì, Ítálì, Kirundi àti Somali ń wà ní ìmúrasílẹ̀. Àwọn èdè ìbílẹ̀ ń ṣàyẹ̀wò kọ̀ọ̀kan kí wọ́n tó jáde.',
       note: 'Díbò fún èdè tó ń bọ̀ nínú fọ́ọ̀mù àkọsílẹ̀ — èdè tí ọ̀pọ̀ jù ń béèrè ni wọ́n á kọ́kọ́ ṣàyẹ̀wò.',
       cta: 'Darapọ̀ mọ́ àkọsílẹ̀',
       viewAll: 'Wo gbogbo ìtọ́sọ́nà',

@@ -5,7 +5,7 @@ import SectionHeading from './SectionHeading';
 // Plain <details> elements: keyboard and screen-reader friendly with no extra code.
 const QUESTIONS = [
   { q: 'When can I download the app?', a: 'YasTalk is opening in early access. Join the waitlist and we will email you the moment it is ready.' },
-  { q: 'Which languages does YasTalk support?', a: 'English, Amharic, Arabic, French, Hausa, Lingala, Portuguese, Spanish, Swahili and Yoruba from day one. Mandarin, Hindi, Russian, German, Italian, Luganda, Kinyarwanda, Kirundi, Oromo and Somali are next.' },
+  { q: 'Which languages does YasTalk support?', a: 'English, Amharic, Arabic, French, Hausa, Lingala, Portuguese, Spanish, Swahili, Yoruba, Kinyarwanda, Luganda, Oromo, Hindi and Mandarin Chinese are live now. Russian, German, Italian, Kirundi and Somali are next.' },
   { q: 'Does it need an internet connection?', a: 'Yes. YasTalk translates live, so the app needs an internet connection. The website is always free to browse.' },
   { q: 'How do I pay for a plan?', a: 'Subscriptions are bought only inside the app. Download YasTalk, create an account, then choose and pay for your plan there. This website simply shows the plans; no payment happens here.' },
   { q: 'Do you keep my payment details?', a: 'No. We never see your M-Pesa PIN. We keep only the amount, the date and the M-Pesa receipt code.' },

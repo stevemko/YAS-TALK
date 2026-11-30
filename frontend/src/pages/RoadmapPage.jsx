@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Clock, Globe2, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { LANGUAGES } from '../i18n/translations';
+import { APP_LANGUAGES } from '../i18n/translations';
 import { NEXT_PHASE, LIVE_REGION, LIVE_DOT } from '../data/roadmap';
 import Reveal from '../components/Reveal';
 
@@ -61,7 +61,7 @@ export default function RoadmapPage() {
           </Reveal>
 
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {LANGUAGES.map((lang, i) => (
+            {APP_LANGUAGES.map((lang, i) => (
               <Reveal
                 as="li"
                 key={lang.code}

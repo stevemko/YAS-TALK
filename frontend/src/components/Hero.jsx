@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Heart, Languages, MessagesSquare, Zap } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { LANGUAGES } from '../i18n/translations';
+import { APP_LANGUAGES } from '../i18n/translations';
 import { useCopy } from '../i18n/homeCopy';
 import PhoneMockup from './PhoneMockup';
 import StoreBadges from './StoreBadges';
@@ -42,7 +42,7 @@ export default function Hero() {
   }, [reduce, t.hero.relayWords.length]);
 
   const relayWord = t.hero.relayWords[relayIndex];
-  const relayLang = LANGUAGES[relayIndex];
+  const relayLang = APP_LANGUAGES[relayIndex];
 
   const Screen = SCREENS[index];
   const captions = [t.appPage.screen1Title, t.appPage.screen2Title, t.appPage.screen3Title];

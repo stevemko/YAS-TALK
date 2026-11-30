@@ -23,6 +23,11 @@ const LIVE_LANGUAGES = [
   'Spanish',
   'Swahili',
   'Yoruba',
+  'Kinyarwanda',
+  'Luganda',
+  'Oromo',
+  'Hindi',
+  'Mandarin Chinese',
 ];
 
 function daysToGo() {

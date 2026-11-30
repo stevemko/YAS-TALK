@@ -15,6 +15,11 @@ const LIST = [
   { name: 'Spanish', native: 'Español', region: 'Europe, Africa and the Americas', body: 'A truly global language connecting markets, media and millions of families.', dot: 'bg-[#c8553d]' },
   { name: 'Swahili', native: 'Kiswahili', region: 'East Africa and beyond', body: 'A fast-growing lingua franca joining millions across East African markets.', dot: 'bg-gold' },
   { name: 'Yoruba', native: 'Yorùbá', region: 'West Africa and the diaspora', body: 'A tonal language rich in philosophy, music and a worldwide diaspora.', dot: 'bg-[#8a5d00]' },
+  { name: 'Kinyarwanda', native: 'Ikinyarwanda', region: 'Rwanda and the Great Lakes', body: 'Rwanda’s unifying national language, shared across the Great Lakes region.', dot: 'bg-[#2f6fb0]' },
+  { name: 'Luganda', native: 'Luganda', region: 'Uganda and Buganda', body: 'The voice of Buganda and one of Uganda’s most widely spoken languages.', dot: 'bg-[#7a8f2a]' },
+  { name: 'Oromo', native: 'Afaan Oromoo', region: 'Ethiopia and the Horn', body: 'Ethiopia’s largest language community, carried through markets, radio and trade.', dot: 'bg-[#c76b1f]' },
+  { name: 'Hindi', native: 'हिन्दी', region: 'India and the diaspora', body: 'One of the world’s most spoken languages, linking India with its global diaspora.', dot: 'bg-[#b04a2f]' },
+  { name: 'Mandarin Chinese', native: '中文', region: 'China and East Asia', body: 'The world’s most spoken first language, central to trade and technology.', dot: 'bg-[#b83232]' },
 ];
 
 export default function Languages() {
