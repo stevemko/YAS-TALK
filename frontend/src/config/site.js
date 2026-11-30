@@ -7,9 +7,11 @@ export const SITE = {
   url: 'https://yas-talk.vercel.app',
   appUrl: 'https://yas-talk-app.vercel.app',   // the live product app
 
-  legalName: 'YasTalk',                       // EDIT: your registered business name
-  supportEmail: 'Info@yastalk.com',           // the email people can reach you on (same one as the contact form)
-  address: 'Nairobi, Kenya',                  // EDIT: your business address or city
+  legalName: 'Mirinova Technologies Ltd',     // registered name on the certificate of incorporation
+  registrationNumber: 'PVT-OD16QKOA',         // Companies Act, 2015 (Kenya)
+  incorporated: '23 October 2026',
+  supportEmail: 'info@yastalk.com',           // the email people can reach you on (same one as the contact form)
+  address: 'Vumira House, Mchumbi Road, Starehe District, Nairobi, Kenya',
   whatsapp: '',                               // EDIT: digits only, e.g. '254712345678'. The green chat button appears when set.
 
   social: {

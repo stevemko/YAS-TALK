@@ -128,11 +128,11 @@ export function FormError({ message }) {
   );
 }
 
-export function SubmitButton({ loading, loadingText, children }) {
+export function SubmitButton({ loading, loadingText, disabled = false, children }) {
   return (
     <button
       type="submit"
-      disabled={loading}
+      disabled={loading || disabled}
       className="w-full rounded-full bg-gold px-5 py-3 text-base font-semibold text-ink transition-colors hover:bg-[#d49622] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-60"
     >
       {loading ? loadingText : children}

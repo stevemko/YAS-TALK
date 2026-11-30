@@ -7,7 +7,7 @@ export default function Privacy() {
   return (
     <LegalPage
       title="Privacy policy"
-      updated="20 November 2026"
+      updated="30 November 2026"
       intro={`${SITE.legalName} ("we", "us") runs the YasTalk website and app. This page explains what personal information we collect, why, and the choices you have. We follow the Kenya Data Protection Act, 2019.`}
       sections={[
         {
@@ -17,6 +17,7 @@ export default function Privacy() {
             'Plan payments: the plan, amount, date, the payment method you chose, and the transaction reference. Card and M-Pesa details are entered on IntaSend and are never sent to us.',
             'Donations: the amount, method and date, plus any name, email, message and phone number you choose to give. For crypto we keep the transaction hash you send us. Crypto transfers are public on the blockchain.',
             'Messages and waitlist: what you write to us and the email you give to join the waitlist.',
+            'Agreements: when you create an account, we record that you accepted the Community Guidelines, this Privacy Policy and the Terms, together with the date and the version you accepted.',
             'Security records: login attempts with the time, IP address and browser type, so we can spot and block abuse.',
           ],
         },
@@ -71,7 +72,9 @@ export default function Privacy() {
         },
         {
           heading: 'Contact',
-          paragraphs: [`${SITE.legalName}, ${SITE.address}. Email: ${SITE.supportEmail}`],
+          paragraphs: [
+            `${SITE.legalName}, a private limited company registered in Kenya under the Companies Act, 2015 (certificate no. ${SITE.registrationNumber}, incorporated ${SITE.incorporated}). Address: ${SITE.address}. Email: ${SITE.supportEmail}`,
+          ],
         },
       ]}
     />

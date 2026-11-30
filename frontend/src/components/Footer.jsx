@@ -80,6 +80,7 @@ export default function Footer() {
             <nav aria-label={f.legal} className="col-span-2 sm:col-span-1">
               <h3 className="font-display text-lg font-semibold">{f.legal}</h3>
               <ul className="mt-4 space-y-3 text-sm">
+                <li><Link to="/guidelines" className={linkClass}>{f.guidelines}</Link></li>
                 <li><Link to="/privacy" className={linkClass}>{f.privacy}</Link></li>
                 <li><Link to="/terms" className={linkClass}>{f.terms}</Link></li>
               </ul>
@@ -87,11 +88,18 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-paper/10 pt-6 text-sm text-paper/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            &copy; {new Date().getFullYear()} {SITE.legalName}. {t.footer.rights}
+        <div className="mt-14 border-t border-paper/10 pt-6 text-sm text-paper/50">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              &copy; {new Date().getFullYear()} {SITE.legalName}. {t.footer.rights}
+            </p>
+            <p>{f.secure}</p>
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-paper/40">
+            YasTalk is a product of {SITE.legalName}, a private limited company registered in
+            Kenya under the Companies Act, 2015 (certificate no. {SITE.registrationNumber},
+            incorporated {SITE.incorporated}). {SITE.address}.
           </p>
-          <p>{f.secure}</p>
         </div>
       </div>
     </footer>

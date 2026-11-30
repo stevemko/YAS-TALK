@@ -1,5 +1,5 @@
 // Plain, readable layout for the legal pages.
-export default function LegalPage({ title, updated, intro, sections }) {
+export default function LegalPage({ title, updated, intro, sections, footer }) {
   return (
     <div className="bg-paper px-5 pb-24 pt-14 sm:px-8 sm:pt-20">
       <article className="mx-auto max-w-3xl">
@@ -19,8 +19,16 @@ export default function LegalPage({ title, updated, intro, sections }) {
                 ))}
               </ul>
             )}
+            {s.after?.map((p) => (
+              <p key={p} className="mt-3 leading-relaxed text-ink/80">
+                {p}
+              </p>
+            ))}
           </section>
         ))}
+        {footer && (
+          <div className="mt-12 border-t border-ink/10 pt-6 text-ink/80">{footer}</div>
+        )}
       </article>
     </div>
   );

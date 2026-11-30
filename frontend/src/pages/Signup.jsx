@@ -44,17 +44,38 @@ export default function Signup() {
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
   const [loading, setLoading] = useState(false);
+  const [accepted, setAccepted] = useState(false);
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
   const meter = strength(form.password);
+
+  const handleAccept = (e) => {
+    const checked = e.target.checked;
+    setAccepted(checked);
+    if (checked) setFieldErrors((prev) => ({ ...prev, accept_guidelines: undefined }));
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     setFieldErrors({});
+    // The server records which guidelines version was accepted, so the request must carry it.
+    if (!accepted) {
+      setFieldErrors({
+        accept_guidelines:
+          'Tick the box to confirm you have read the Community Guidelines, Privacy Policy and Terms.',
+      });
+      return;
+    }
+
     setLoading(true);
 
-    const payload = { ...form, email: form.email.trim(), phone: form.phone.trim() };
+    const payload = {
+      ...form,
+      email: form.email.trim(),
+      phone: form.phone.trim(),
+      accept_guidelines: true,
+    };
 
     try {
       await register(payload);
@@ -167,7 +188,48 @@ export default function Signup() {
           )}
         </div>
 
-        <SubmitButton loading={loading} loadingText="Creating account...">
+        <div className="rounded-2xl border border-ink/15 bg-white p-5">
+          <p className="font-display text-lg font-semibold text-ink">Read before you continue</p>
+          <p className="mt-1 text-sm leading-relaxed text-ink/70">
+            Please read the{' '}
+            <Link to="/guidelines" target="_blank" rel="noreferrer" className={authLink}>
+              Community Guidelines
+            </Link>
+            {', '}
+            <Link to="/privacy" target="_blank" rel="noreferrer" className={authLink}>
+              Privacy Policy
+            </Link>{' '}
+            and{' '}
+            <Link to="/terms" target="_blank" rel="noreferrer" className={authLink}>
+              Terms of Service
+            </Link>
+            . They explain how to behave on YasTalk and what we do with your information.
+          </p>
+
+          <label htmlFor="accept-guidelines" className="mt-4 flex cursor-pointer items-start gap-3">
+            <input
+              id="accept-guidelines"
+              name="accept_guidelines"
+              type="checkbox"
+              checked={accepted}
+              onChange={handleAccept}
+              aria-invalid={fieldErrors.accept_guidelines ? 'true' : undefined}
+              aria-describedby={fieldErrors.accept_guidelines ? 'accept-guidelines-error' : undefined}
+              className="mt-0.5 h-5 w-5 shrink-0 rounded border-ink/30 accent-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            />
+            <span className="text-sm leading-relaxed text-ink/80">
+              I have read and accept the Community Guidelines (effective 20 December 2026), the
+              Privacy Policy and the Terms of Service.
+            </span>
+          </label>
+          {fieldErrors.accept_guidelines && (
+            <p id="accept-guidelines-error" className="mt-2 text-sm text-red-700">
+              {fieldErrors.accept_guidelines}
+            </p>
+          )}
+        </div>
+
+        <SubmitButton loading={loading} loadingText="Creating account..." disabled={!accepted}>
           Create account
         </SubmitButton>
       </form>

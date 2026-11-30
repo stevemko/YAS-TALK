@@ -32,6 +32,7 @@ import Events from './pages/Events';
 import EventDetail from './pages/EventDetail';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
+import Guidelines from './pages/Guidelines';
 
 function ScrollToHash() {
   const { pathname, hash } = useLocation();
@@ -112,6 +113,7 @@ function SiteContent() {
           <Route path="/events/:slug" element={<EventDetail />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
+          <Route path="/guidelines" element={<Guidelines />} />
 
           <Route path="/contact" element={<Navigate to="/#contact" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
