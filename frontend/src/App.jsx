@@ -31,6 +31,7 @@ import DonateThanks from './pages/DonateThanks';
 import Events from './pages/Events';
 import EventDetail from './pages/EventDetail';
 import Privacy from './pages/Privacy';
+import Refund from './pages/Refund';
 import Terms from './pages/Terms';
 import Guidelines from './pages/Guidelines';
 
@@ -112,6 +113,7 @@ function SiteContent() {
           <Route path="/events" element={<Events />} />
           <Route path="/events/:slug" element={<EventDetail />} />
           <Route path="/privacy" element={<Privacy />} />
+          <Route path="/refund" element={<Refund />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/guidelines" element={<Guidelines />} />
 

@@ -44,7 +44,7 @@ const en = {
   footer: {
     product: 'Product', support: 'Support', legal: 'Legal',
     app: 'The app', plans: 'Plans', events: 'Events', donate: 'Donate',
-    contact: 'Contact', guidelines: 'Guidelines', privacy: 'Privacy', terms: 'Terms',
+    contact: 'Contact', guidelines: 'Guidelines', privacy: 'Privacy', terms: 'Terms', refund: 'Refund & Cancellation',
     secure: 'Pay with M-Pesa, card or crypto',
   },
 };

@@ -7,7 +7,7 @@ export default function Privacy() {
   return (
     <LegalPage
       title="Privacy policy"
-      updated="30 November 2026"
+      updated="20 December 2026"
       intro={`${SITE.legalName} ("we", "us") runs the YasTalk website and app. This page explains what personal information we collect, why, and the choices you have. We follow the Kenya Data Protection Act, 2019.`}
       sections={[
         {

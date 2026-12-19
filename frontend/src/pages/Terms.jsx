@@ -38,6 +38,7 @@ export default function Terms() {
           heading: 'Refunds',
           paragraphs: [
             'If you were charged by mistake, charged twice, or paid but did not get your plan, write to us within 14 days with your IntaSend reference or M-Pesa code. If we find the problem is ours, we will fix it or refund you to the same account or number you paid from. We do not refund time you have already used.',
+            'You can view the full policy at /refund.',
           ],
         },
         {

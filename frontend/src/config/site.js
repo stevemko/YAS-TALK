@@ -4,7 +4,7 @@
 export const SITE = {
   name: 'YasTalk',
   tagline: 'Talk. Understood.',
-  url: 'https://yas-talk.vercel.app',
+  url: 'https://yastalk.com',
   appUrl: 'https://yas-talk-app.vercel.app',   // the live product app
 
   legalName: 'Mirinova Technologies Ltd',     // registered name on the certificate of incorporation
@@ -13,7 +13,7 @@ export const SITE = {
   certificateUrl: '/legal/PVT-OD16QKOA-certificate-of-incorporation.pdf',  // served from public/legal
   supportEmail: 'info@yastalk.com',           // the email people can reach you on (same one as the contact form)
   address: 'Vumira House, Mchumbi Road, Starehe District, Nairobi, Kenya',
-  whatsapp: '',                               // EDIT: digits only, e.g. '254712345678'. The green chat button appears when set.
+  whatsapp: '254795352864',                   // EDIT: digits only, e.g. '254712345678'. The green chat button appears when set.
 
   social: {
     facebook: 'https://www.facebook.com/share/1DE3FSyqdQ/',

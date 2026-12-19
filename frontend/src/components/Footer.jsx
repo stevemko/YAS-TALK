@@ -83,6 +83,7 @@ export default function Footer() {
                 <li><Link to="/guidelines" className={linkClass}>{f.guidelines}</Link></li>
                 <li><Link to="/privacy" className={linkClass}>{f.privacy}</Link></li>
                 <li><Link to="/terms" className={linkClass}>{f.terms}</Link></li>
+                <li><Link to="/refund" className={linkClass}>{f.refund}</Link></li>
               </ul>
             </nav>
           </div>
